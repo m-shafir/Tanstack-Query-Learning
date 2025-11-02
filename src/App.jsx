@@ -8,6 +8,8 @@ function App() {
     queryFn: () => getTodos(id),
   });
 
+  // each click query id changes then refetching based od that id , so need to add id as like dependency inside queryKey
+
   if (error) return <h1>error.message</h1>;
 
   return (
