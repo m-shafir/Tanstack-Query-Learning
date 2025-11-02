@@ -1,9 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 
 function App() {
+  const [id, setId] = useState(1);
   const { data, isPending, refetch, error } = useQuery({
-    queryKey: ["todos"],
-    queryFn: getTodos,
+    queryKey: ["todos", id],
+    queryFn: () => getTodos(id),
   });
 
   if (error) return <h1>error.message</h1>;
@@ -20,14 +22,22 @@ function App() {
       <button onClick={refetch} style={{ display: "block", margin: "0 auto" }}>
         Refetch Data Again
       </button>
+      <button
+        onClick={() => setId((prev) => prev + 1)}
+        style={{ display: "block", margin: ".8rem auto" }}
+      >
+        Increment ID
+      </button>
     </>
   );
 }
 
-const getTodos = async () => {
+const getTodos = async (id) => {
   await new Promise((resolve) => setTimeout(resolve, 1000));
 
-  const response = await fetch("https://jsonplaceholder.typicode.com/todos");
+  const response = await fetch(
+    `https://jsonplaceholder.typicode.com/comments?postId=${id}`
+  );
 
   return await response.json();
 };
