@@ -18,7 +18,7 @@ function App() {
         Tanstack Query
       </h1>
       <p style={{ textAlign: "center" }}>
-        {isPending ? "Loading....." : JSON.stringify(data.slice(0, 1))}
+        {isPending ? "Loading...." : JSON.stringify(data.slice(0, 1))}
       </p>
 
       <button onClick={refetch} style={{ display: "block", margin: "0 auto" }}>

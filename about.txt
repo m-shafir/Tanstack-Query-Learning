@@ -1,0 +1,117 @@
+=>    TanStack Query (formerly known as React Query) is often described as the missing data-fetching library for web applications, but in more technical terms, it makes fetching, caching, synchronizing and updating server state in your web applications a breeze.
+
+
+example 
+============
+
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from '@tanstack/react-query'
+
+const queryClient = new QueryClient()
+
+export default function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Example />
+    </QueryClientProvider>
+  )
+}
+
+
+
+
+
+function Example() {
+  const { isPending, error, data } = useQuery({
+    queryKey: ['repoData'],
+    queryFn: () =>
+      fetch('https://api.github.com/repos/TanStack/query').then((res) =>
+        res.json(),
+      ),
+  })
+
+  if (isPending) return 'Loading...'
+
+  if (error) return 'An error has occurred: ' + error.message
+
+  return (
+    <div>
+      <h1>{data.name}</h1>
+      <p>{data.description}</p>
+      <strong>👀 {data.subscribers_count}</strong>{' '}
+      <strong>✨ {data.stargazers_count}</strong>{' '}
+      <strong>🍴 {data.forks_count}</strong>
+    </div>
+  )
+}
+
+
+
+
+
+
+======================================
+
+queryKey	should be an array  ===	The key used to identify the query , its a unique identifier for catching data
+
+
+
+
+
+Stale vs Fresh Data
+queryKey is used to identify and cache each query's data.
+
+TanStack Query stores the data in memory and checks if it's fresh or stale before refetching.
+
+By default, data is considered stale immediately after fetching — so it may refetch on every access.
+
+You can control this behavior using the staleTime option:
+
+staleTime is a number in milliseconds.
+
+If the data is younger than staleTime, it's fresh and won't refetch.
+
+If the data is older than staleTime, it's stale and may refetch when needed.
+
+🧪 Example
+tsx
+useQuery({
+  queryKey: ['users'],
+  queryFn: fetchUsers,
+  staleTime: 1000 * 60 * 5, // 5 minutes
+});
+
+
+For 5 minutes after fetching, the data is fresh.
+
+After 5 minutes, it becomes stale, and TanStack Query may refetch it when the component mounts or the window refocuses.
+
+
+
+🧠 Summary
+queryKey = unique ID for caching
+
+staleTime = how long data stays fresh
+
+Default behavior = data is stale immediately
+
+You control freshness with staleTime in milliseconds
+
+
+
+
+
+
+🧠 When to Use staleTime (Fresh vs Stale)
+
+Use staleTime when:
+
+=>  You want to avoid unnecessary API calls.
+=>  Your data doesn’t change often (e.g., user profile, static content).
+=>  You want to keep the UI fast and responsive by using cached data.
+
+
+Use Fresh when  :     Needs real-time updates
